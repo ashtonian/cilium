@@ -1,3 +1,4 @@
+{{/* This file was not reviewed by a human before submission */ -}}
 {{- if and .Values.hubble.enabled .Values.hubble.relay.enabled }}
 apiVersion: apps/v1
 kind: Deployment
@@ -182,7 +183,11 @@ spec:
       {{- end }}
       volumes:
       - name: tmp-volume
+        {{- with .Values.hubble.relay.tmpVolume }}
+        {{- toYaml . | nindent 8 }}
+        {{- else }}
         emptyDir: {}
+        {{- end }}
       - name: config
         configMap:
           name: hubble-relay-config

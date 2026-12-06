@@ -1,3 +1,4 @@
+# This file was not reviewed by a human before submission
 
 # @schema
 # type: [null, string]
@@ -2032,6 +2033,8 @@ hubble:
   relay:
     # -- Enable Hubble Relay (requires hubble.enabled=true)
     enabled: false
+    # -- Configure the temporary volume for Hubble Relay.
+    tmpVolume: {}
     # -- Roll out Hubble Relay pods automatically when configmap is updated.
     rollOutPods: false
     # -- Hubble-relay container image.
